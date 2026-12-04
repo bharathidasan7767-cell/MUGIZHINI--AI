@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b20">
+<title>MUGIZHINI AI — Every Plant Has a Story</title>
+<style>
+:root{--forest:#102b20;--forest2:#183d2c;--leaf:#4f9a69;--mint:#dff2e3;--cream:#f7f8f1;--ink:#17251c;--muted:#6d7b70;--line:#e4e9e1;--white:#fff;--gold:#d6b66a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(16,43,32,.96);backdrop-filter:blur(14px);color:white;border-bottom:1px solid #ffffff1c}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.08em}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#9bd6a4,#387a50);display:grid;place-items:center;font-size:22px;color:#102b20}.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:.17em;color:#b8d3bd;margin-top:2px}.navlinks{display:flex;gap:25px;align-items:center}.navlinks a{color:#d9e8dc;text-decoration:none;font-size:13px}.navlinks a:hover{color:#fff}.navcta,.primary{background:#bde7c4;color:#143222;border:0;border-radius:999px;padding:12px 19px;font-weight:750}.menu{display:none;background:none;border:1px solid #ffffff55;color:white;border-radius:10px;padding:8px 12px}
+.hero{background:radial-gradient(circle at 80% 25%,#2f6547 0,#183d2c 32%,#102b20 72%);color:white;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:470px;height:470px;border:1px solid #ffffff16;border-radius:50%;right:-90px;top:-150px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center;padding:82px 0 90px;position:relative;z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff36;border-radius:999px;padding:8px 12px;color:#cde7d1;font-size:11px;letter-spacing:.14em;text-transform:uppercase}.dot{width:7px;height:7px;background:#9ce3a8;border-radius:50%;box-shadow:0 0 12px #9ce3a8}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:24px 0 18px}.hero h1 em{font-style:normal;color:#a8ddb0}.hero p{color:#d0dfd3;line-height:1.75;font-size:16px;max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.secondary{background:#ffffff12;color:white;border:1px solid #ffffff55;border-radius:999px;padding:12px 19px;font-weight:650}.hero-note{font-size:11px;color:#a9c2af;margin-top:18px}.hero-art{min-height:390px;display:grid;place-items:center;position:relative}.orb{width:min(360px,82vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 48% 45%,#4f9968 0,#23583a 40%,#153825 70%);border:1px solid #a7dbad55;box-shadow:0 0 70px #70bd7b30,inset 0 0 50px #9fe5a422;display:grid;place-items:center;position:relative}.plant-emoji{font-size:150px;filter:drop-shadow(0 18px 18px #081b10aa)}.orbit{position:absolute;inset:22px;border:1px solid #d2f0d333;border-radius:50%;transform:rotate(-25deg) scaleY(.38)}.orbit.two{inset:-5px;transform:rotate(55deg) scaleY(.55)}.float-card{position:absolute;background:#f8fff8;color:#193424;border-radius:15px;padding:12px 15px;box-shadow:0 15px 40px #061a1055;font-size:12px}.float-card strong{display:block;font-size:14px;margin-bottom:3px}.fc1{top:38px;right:-12px}.fc2{bottom:42px;left:-18px}.fc3{bottom:2px;right:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:-28px;position:relative;z-index:2}.stat{background:white;padding:20px 24px}.stat b{font-size:23px;color:var(--forest)}.stat span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+section{padding:82px 0}.section-head{max-width:690px;margin-bottom:34px}.kicker{color:var(--leaf);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.section-head h2{font-size:clamp(29px,4vw,43px);letter-spacing:-.04em;line-height:1.12;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:white;border:1px solid var(--line);border-radius:20px;padding:23px;min-height:205px;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:0 15px 35px #183d2c12}.feature-icon{width:45px;height:45px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:22px}.feature h3{font-size:17px;margin:17px 0 8px}.feature p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}.tag{display:inline-block;margin-top:14px;font-size:10px;font-weight:750;color:#38744a;background:#eaf6ec;border-radius:99px;padding:5px 9px}
+.guardian{background:#eaf2e9}.guardian-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}.guardian-panel{background:var(--forest);color:white;border-radius:24px;padding:25px;box-shadow:0 20px 45px #102b2020}.panel-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;padding-bottom:17px}.panel-top small{color:#b6d1bc}.status{font-size:10px;color:#bde7c4;background:#ffffff14;padding:7px 10px;border-radius:99px}.agent-list{display:grid;gap:10px;margin-top:18px}.agent{display:flex;align-items:center;gap:12px;background:#ffffff0d;padding:12px;border-radius:13px}.agent-icon{width:35px;height:35px;border-radius:11px;background:#ffffff16;display:grid;place-items:center}.agent b{font-size:12px;display:block}.agent small{font-size:10px;color:#b7cbbb}.agent .check{margin-left:auto;color:#9ee0a9}.guardian-copy h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}.guardian-copy p{color:#5f7063;line-height:1.75}.steps{display:grid;gap:13px;margin-top:23px}.step{display:flex;gap:12px;align-items:flex-start}.step-num{width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:#d4ead6;color:#285b39;display:grid;place-items:center;font-size:12px;font-weight:800}.step strong{font-size:13px}.step small{display:block;color:var(--muted);line-height:1.5;margin-top:3px}
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.demo-card{background:white;border:1px solid var(--line);border-radius:22px;padding:24px}.demo-card h3{margin:0 0 8px;font-size:19px}.demo-card>p{color:var(--muted);font-size:13px;line-height:1.6}.upload{border:1.5px dashed #a8c5ad;border-radius:17px;padding:25px;text-align:center;background:#f8fbf7;margin-top:18px}.upload input{max-width:100%;font-size:12px}.preview{display:none;margin:14px auto 0;max-width:180px;border-radius:14px}.preview img{width:100%;max-height:160px;object-fit:cover;border-radius:14px}.hint{font-size:11px;color:var(--muted);margin-top:10px}.demo-btn{border:0;border-radius:999px;background:var(--forest2);color:white;padding:11px 17px;font-weight:700;margin-top:14px}.demo-btn:disabled{opacity:.4;cursor:not-allowed}.result-box{margin-top:16px;background:#f0f6ef;border-radius:14px;padding:15px;font-size:12px;line-height:1.65;display:none}.result-box strong{color:#245a35}.result-box .warning{color:#93651b;font-weight:700}.twin-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:17px}.metric{background:#f4f7f2;border-radius:13px;padding:14px}.metric b{font-size:20px;color:#285d3b;display:block}.metric small{font-size:10px;color:var(--muted)}.timeline{margin-top:17px;border-left:2px solid #c8dfca;padding-left:17px;display:grid;gap:13px}.timeline div{position:relative;font-size:12px}.timeline div:before{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#579568;left:-22px;top:4px}.timeline small{display:block;color:var(--muted);margin-top:3px}
+.simulator{background:var(--forest);color:white}.simulator .section-head p{color:#bfd0c2}.sim-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}.sim-controls,.sim-output{border:1px solid #ffffff25;background:#ffffff0b;border-radius:20px;padding:24px}.control{margin:20px 0}.control label{display:flex;justify-content:space-between;font-size:13px;color:#dce9de}.control input{width:100%;accent-color:#a8ddb0;margin-top:12px}.sim-output h3{margin:0 0 10px}.sim-output p{color:#c8d9cb;line-height:1.7;font-size:13px}.sim-badge{display:inline-block;color:#bde7c4;background:#ffffff14;padding:7px 10px;border-radius:99px;font-size:10px;margin-bottom:12px}
+.nursery{background:#f0f4ed}.nursery-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.map-art{min-height:280px;border-radius:22px;background:linear-gradient(135deg,#dbe9d8,#b9d5b7);position:relative;overflow:hidden;display:grid;place-items:center}.map-art:before,.map-art:after{content:"";position:absolute;width:130%;height:90px;border:18px solid #f5f6ec;border-left:0;border-right:0;transform:rotate(-25deg);opacity:.85}.map-art:after{transform:rotate(38deg);width:120%;height:65px}.map-pin{position:absolute;z-index:1;background:#17452f;color:white;border-radius:14px;padding:10px 13px;font-size:12px;box-shadow:0 9px 20px #183d2c33}.pin1{top:25%;left:20%}.pin2{bottom:22%;right:15%}.pin3{top:48%;right:35%}.nursery-copy h2{font-size:36px;line-height:1.1;letter-spacing:-.04em;margin:12px 0}.nursery-copy p{color:var(--muted);line-height:1.7;font-size:14px}
+.safety{display:grid;grid-template-columns:auto 1fr;gap:17px;background:#fff8e9;border:1px solid #f0dfb9;border-radius:18px;padding:22px;margin-top:26px}.safety-icon{font-size:25px}.safety h3{margin:0 0 5px;font-size:15px;color:#79571e}.safety p{margin:0;color:#786a4d;font-size:12px;line-height:1.65}
+footer{background:#0b2118;color:white;padding:42px 0}.foot{display:flex;justify-content:space-between;gap:25px;align-items:center}.foot p{color:#a9bdae;font-size:12px;line-height:1.6}.foot strong{letter-spacing:.1em}.foot-links{display:flex;gap:17px;flex-wrap:wrap}.foot-links a{color:#c9dccd;text-decoration:none;font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d2a;color:white;padding:12px 18px;border-radius:999px;font-size:12px;box-shadow:0 10px 30px #0003;display:none;z-index:50}
+@media(max-width:850px){.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#102b20;padding:18px 25px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.navcta{display:none}.hero-grid,.guardian-grid,.sim-grid,.nursery-grid{grid-template-columns:1fr}.hero-grid{padding:60px 0}.hero-art{min-height:320px}.feature-grid{grid-template-columns:repeat(2,1fr)}.guardian-grid{gap:28px}.demo-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:min(100% - 28px,1160px)}.hero h1{font-size:45px}.hero-art{min-height:280px}.orb{width:260px}.plant-emoji{font-size:115px}.fc1{right:-2px}.fc2{left:-4px}.stats{grid-template-columns:1fr}.stat{padding:14px 18px}.feature-grid{grid-template-columns:1fr}.feature{min-height:0}section{padding:60px 0}.foot{align-items:flex-start;flex-direction:column}.safety{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#home" style="color:white;text-decoration:none"><span class="logo">✿</span><span>MUGIZHINI AI<small>EVERY PLANT HAS A STORY</small></span></a>
+  <nav class="navlinks" id="navlinks"><a href="#features">Features</a><a href="#guardian">Agentic AI</a><a href="#lab">Plant Lab</a><a href="#simulator">Simulator</a><a href="#nursery">Nursery Finder</a></nav>
+  <a class="navcta" href="#lab">Explore Plant Lab ↗</a>
+  <button class="menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+ </div>
+</header>
+<main id="home">
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <span class="eyebrow"><span class="dot"></span> AUTONOMOUS BOTANICAL INTELLIGENCE</span>
+   <h1>Every plant<br>has a <em>story.</em></h1>
+   <p>Meet your intelligent botanical companion. MUGIZHINI AI brings plant recognition, trusted botanical research, safety intelligence and long-term plant memory together in one living ecosystem.</p>
+   <div class="hero-actions"><a class="primary" href="#lab" style="text-decoration:none">Start exploring ↗</a><a class="secondary" href="#guardian" style="text-decoration:none">Discover the agents</a></div>
+   <div class="hero-note">Identify · Understand · Remember · Protect</div>
+  </div>
+  <div class="hero-art">
+   <div class="orb"><div class="orbit"></div><div class="orbit two"></div><div class="plant-emoji">🪴</div></div>
+   <div class="float-card fc1"><strong>✦ Plant intelligence</strong><span>One identity. Rich context.</span></div>
+   <div class="float-card fc2"><strong>◉ Living memory</strong><span>Observations over time</span></div>
+   <div class="float-card fc3"><strong>⌁ Agent network</strong><span>Plan · Verify · Learn</span></div>
+  </div>
+ </div>
+</section>
+<div class="wrap">
+ <div class="stats">
+  <div class="stat"><b>06</b><span>Specialised AI agents</span></div>
+  <div class="stat"><b>01</b><span>Central orchestrator</span></div>
+  <div class="stat"><b>∞</b><span>Stories in the plant world</span></div>
+ </div>
+</div>
+<section id="features">
+ <div class="wrap">
+  <div class="section-head"><span class="kicker">A smarter way to know nature</span><h2>More than plant identification.</h2><p>From the first camera scan to long-term plant care, MUGIZHINI AI connects specialised intelligence into one helpful experience.</p></div>
+  <div class="feature-grid">
+   <article class="feature"><div class="feature-icon">📷</div><h3>Real-time Plant Recognition</h3><p>Analyse visible leaves, flowers, fruits and stems. Return likely matches, confidence and lookalikes, with a request for more images when uncertain.</p><span class="tag">COMPUTER VISION</span></article>
+   <article class="feature"><div class="feature-icon">📚</div><h3>Botanical Research</h3><p>Explore taxonomy, physical traits, habitat and documented uses while distinguishing scientific evidence from traditional knowledge.</p><span class="tag">TRUSTED KNOWLEDGE</span></article>
+   <article class="feature"><div class="feature-icon">🛡️</div><h3>Safety Intelligence</h3><p>Check toxicity and lookalike risks. Highlight uncertainty and never treat image recognition as proof that a plant is safe to eat or use.</p><span class="tag">SAFETY FIRST</span></article>
+   <article class="feature"><div class="feature-icon">🩺</div><h3>Plant Health Insights</h3><p>Review visible symptoms, rank possible causes and suggest careful next observations instead of claiming a diagnosis from one image.</p><span class="tag">PLANT HEALTH</span></article>
+   <article class="feature"><div class="feature-icon">🧠</div><h3>Plant Memory & Time Machine</h3><p>Save plants with permission, build observation histories and compare new images with earlier records to track visible changes.</p><span class="tag">PERSISTENT MEMORY</span></article>
+   <article class="feature"><div class="feature-icon">📍</div><h3>Smart Nursery Discovery</h3><p>Find nearby nurseries and garden centres. Show prices or stock only when confirmed by a reliable seller source.</p><span class="tag">REAL-WORLD DISCOVERY</span></article>
+   <article class="feature"><div class="feature-icon">🌿</div><h3>Digital Plant Twin</h3><p>Give each registered plant a living digital profile with its observations, care needs, history and current known condition.</p><span class="tag">NEW UPGRADE</span></article>
+   <article class="feature"><div class="feature-icon">🔮</div><h3>What-If Plant Simulator</h3><p>Explore how changing sunlight or watering may affect a plant, using educational estimates rather than guaranteed biological predictions.</p><span class="tag">NEW UPGRADE</span></article>
+   <article class="feature"><div class="feature-icon">🧭</div><h3>Autonomous Plant Guardian</h3><p>Plan scheduled check-ins, delegate research and safety checks, evaluate results and recommend the next useful observation.</p><span class="tag">NEW UPGRADE</span></article>
+  </div>
+ </div>
+</section>
+<section class="guardian" id="guardian">
+ <div class="wrap guardian-grid">
+  <div class="guardian-panel">
+   <div class="panel-top"><div><b>MUGIZHINI AGENT NETWORK</b><br><small>Orchestrator task board</small></div><span class="status">● WORKFLOW DESIGN</span></div>
+   <div class="agent-list">
+    <div class="agent"><span class="agent-icon">📷</span><div><b>Recognition Agent</b><small>Identifies likely species</small></div><span class="check">↗</span></div>
+    <div class="agent"><span class="agent-icon">📖</span><div><b>Botanical Research Agent</b><small>Retrieves trusted references</small></div><span class="check">↗</span></div>
+    <div class="agent"><span class="agent-icon">🛡️</span><div><b>Safety Verification Agent</b><small>Checks risks and uncertainty</small></div><span class="check">↗</span></div>
+    <div class="agent"><span class="agent-icon">🩺</span><div><b>Plant Health Agent</b><small>Reviews visible symptoms</small></div><span class="check">↗</span></div>
+    <div class="agent"><span class="agent-icon">🧠</span><div><b>Memory & Monitoring Agent</b><small>Compares saved observations</small></div><span class="check">↗</span></div>
+    <div class="agent"><span class="agent-icon">📍</span><div><b>Nursery Discovery Agent</b><small>Searches supported seller data</small></div><span class="check">↗</span></div>
+   </div>
+  </div>
+  <div class="guardian-copy">
+   <span class="kicker">The brain behind the garden</span><h2>One goal. A team of agents. A thoughtful result.</h2>
+   <p>The central orchestrator understands the user's goal, creates a plan, selects tools, delegates subtasks and checks whether the evidence is sufficient. If identification is uncertain or sources conflict, it can request another observation or repeat verification.</p>
+   <div class="steps">
+    <div class="step"><span class="step-num">1</span><div><strong>Understand the goal</strong><small>Identify, learn, care for or find a plant.</small></div></div>
+    <div class="step"><span class="step-num">2</span><div><strong>Plan and delegate</strong><small>Choose the agents and tools needed for the task.</small></div></div>
+    <div class="step"><span class="step-num">3</span><div><strong>Verify and reflect</strong><small>Check confidence, evidence, safety and missing information.</small></div></div>
+    <div class="step"><span class="step-num">4</span><div><strong>Remember with permission</strong><small>Save observations and schedule a user-approved follow-up.</small></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="lab">
+ <div class="wrap">
+  <div class="section-head"><span class="kicker">Interactive concept preview</span><h2>Your personal Plant Lab.</h2><p>Try the interface below. This front-end preview can display a selected image and a sample plant profile layout; real identification requires connecting the computer-vision backend.</p></div>
+  <div class="demo-grid">
+   <div class="demo-card">
+    <h3>📷 Plant Scan Preview</h3><p>Select a plant photo to preview how a scan would begin.</p>
+    <div class="upload"><div style="font-size:34px">🌱</div><b style="display:block;margin:9px 0">Upload a plant image</b><input type="file" id="plantFile" accept="image/*"><div class="preview" id="preview"><img id="previewImg" alt="Selected plant preview"></div><div class="hint">For best results, use a clear image with leaves or flowers in focus.</div><button class="demo-btn" id="scanBtn" disabled>Preview scan workflow</button></div>
+    <div class="result-box" id="scanResult"><strong>Image ready for recognition</strong><br>This is a UI preview only. Connect a plant-recognition model and botanical data source to return a real species, confidence score and verified references.</div>
+   </div>
+   <div class="demo-card">
+    <h3>🪴 Digital Plant Twin</h3><p>A registered plant profile can combine its identity with observations collected over time.</p>
+    <div class="twin-metrics"><div class="metric"><b>01</b><small>Saved plant profile</small></div><div class="metric"><b>03</b><small>Example observations</small></div><div class="metric"><b>—</b><small>Health score · not measured</small></div><div class="metric"><b>—</b><small>Growth rate · not measured</small></div></div>
+    <div class="timeline"><div><b>Initial observation</b><small>Plant profile created after user confirmation</small></div><div><b>Follow-up observation</b><small>New photo compared with saved image</small></div><div><b>Next check-in</b><small>Scheduled only after user approval</small></div></div>
+    <div class="hint">Example layout — no real plant history is stored in this preview.</div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="simulator" id="simulator">
+ <div class="wrap">
+  <div class="section-head"><span class="kicker" style="color:#a8ddb0">New creative upgrade</span><h2>What if the growing conditions change?</h2><p>Explore an educational scenario. This simple preview illustrates how the simulator interface could respond; it is not a biological prediction model.</p></div>
+  <div class="sim-grid">
+   <div class="sim-controls">
+    <h3>Adjust the environment</h3>
+    <div class="control"><label for="sun">Daily sunlight <b id="sunVal">5 hours</b></label><input type="range" id="sun" min="0" max="12" value="5"></div>
+    <div class="control"><label for="water">Watering frequency <b id="waterVal">3 times/week</b></label><input type="range" id="water" min="0" max="7" value="3"></div>
+    <div class="control"><label for="humidity">Relative humidity <b id="humidityVal">55%</b></label><input type="range" id="humidity" min="20" max="90" value="55"></div>
+   </div>
+   <div class="sim-output"><span class="sim-badge">SCENARIO EXPLORER · PREVIEW</span><h3 id="simTitle">A balanced starting scenario</h3><p id="simText">Your selected conditions are a starting point for discussion. Actual needs vary by species, pot size, soil, season and local climate.</p><p><b>Next best step:</b> identify the plant species and check its trusted care references before changing its routine.</p></div>
+  </div>
+ </div>
+</section>
+<section class="nursery" id="nursery">
+ <div class="wrap nursery-grid">
+  <div class="map-art" aria-label="Illustrative nursery map preview"><span class="map-pin pin1">🌿 Nursery A</span><span class="map-pin pin2">🪴 Garden Centre</span><span class="map-pin pin3">📍 Plant Store</span></div>
+  <div class="nursery-copy"><span class="kicker">From discovery to your garden</span><h2>Find your plant in the real world.</h2><p>The Nursery Discovery Agent can search nearby garden centres, compare verified listings and open directions. Exact stock and prices should appear only when supported by seller websites or inventory integrations.</p><a href="#lab" class="primary" style="display:inline-block;text-decoration:none;margin-top:8px">Explore the experience ↗</a></div>
+ </div>
+ <div class="wrap"><div class="safety"><div class="safety-icon">⚠️</div><div><h3>Plant safety matters</h3><p>Never eat, taste or use a plant medicinally based only on an AI image match. Identification can be uncertain, and lookalike species may have different risks. MUGIZHINI AI should show reliable references, clear uncertainty and prominent safety warnings.</p></div></div></div>
+</section>
+</main>
+<footer><div class="wrap foot"><div><strong>MUGIZHINI AI</strong><p>Every Plant Has a Story.<br>Designed to help people understand and care for the living world.</p></div><div class="foot-links"><a href="#features">Features</a><a href="#guardian">Agentic AI</a><a href="#lab">Plant Lab</a><a href="#simulator">Simulator</a></div></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+const fileInput=document.getElementById('plantFile'),preview=document.getElementById('preview'),previewImg=document.getElementById('previewImg'),scanBtn=document.getElementById('scanBtn'),scanResult=document.getElementById('scanResult');
+let currentUrl=null;
+fileInput.addEventListener('change',()=>{
+ const file=fileInput.files&&fileInput.files[0];scanResult.style.display='none';
+ if(!file)return;
+ if(!file.type.startsWith('image/')){showToast('Please select an image file.');return;}
+ if(currentUrl)URL.revokeObjectURL(currentUrl);
+ currentUrl=URL.createObjectURL(file);previewImg.src=currentUrl;preview.style.display='block';scanBtn.disabled=false;
+});
+scanBtn.addEventListener('click',()=>{scanResult.style.display='block';scanResult.scrollIntoView({behavior:'smooth',block:'nearest'});});
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+const sun=document.getElementById('sun'),water=document.getElementById('water'),humidity=document.getElementById('humidity');
+function updateSim(){
+ const s=+sun.value,w=+water.value,h=+humidity.value;
+ document.getElementById('sunVal').textContent=s+' hours';
+ document.getElementById('waterVal').textContent=w+' times/week';
+ document.getElementById('humidityVal').textContent=h+'%';
+ let title='A balanced starting scenario',text='Your selected conditions are a starting point for discussion. Actual needs vary by species, pot size, soil, season and local climate.';
+ if(s<=2){title='Low-light scenario';text='Limited sunlight may not suit sun-loving species. Check the identified plant’s light requirements and observe leaf growth before relocating it.'}
+ else if(s>=9){title='High-sunlight scenario';text='Long exposure may be suitable for some sun-loving plants, but can stress shade-adapted plants. Consider species, heat and gradual acclimation.'}
+ if(w===0){title='No scheduled watering';text='Many plants need some water, but frequency depends on soil moisture and species. Check the growing medium rather than following a fixed schedule.'}
+ else if(w>=6){title='Frequent watering scenario';text='Frequent watering can increase the risk of waterlogged soil for some plants. Check drainage and soil moisture, and consult species-specific care guidance.'}
+ if(h<35)text+=' Lower humidity may matter for humidity-sensitive species.';
+ if(h>75)text+=' Higher humidity can affect some plant disease risks; airflow and species needs matter.';
+ document.getElementById('simTitle').textContent=title;document.getElementById('simText').textContent=text;
+}
+[sun,water,humidity].forEach(el=>el.addEventListener('input',updateSim));
+updateSim();
+</script>
+</body>
+</html>
